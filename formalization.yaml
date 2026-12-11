@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "A Lean refutation of Written on the Wall II Conjecture 394"
+  description: >-
+    A connected simple graph on twelve vertices has 2-domination number
+    seven, matching number five, no edge between degree-two vertices, and
+    one vertex of minimum local independence number. The graph refutes the
+    conjectured universal bound, whose right-hand side is six on this graph.
+  authors:
+    - "Yuekun Wang"
+  responsible_maintainers:
+    - "Yuekun Wang"
+  license: "CC-BY-4.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C70", "05C85"]
+
+sources:
+  - title: "Reproducibility materials for Written on the Wall II Conjecture 394"
+    authors: ["Yuekun Wang"]
+    id: "https://doi.org/10.5281/zenodo.24908227"
+    type: "formalization"
+    relationship: "adapts"
+    license: "CC-BY-4.0"
+    note: >-
+      The finite certificate is ported from the archived WOWII394Small.lean.
+      This repository connects it to a SimpleGraph formulation of the original conjecture.
+  - title: "Written on the Wall II: Conjecture 394"
+    authors: ["Ermelinda DeLaViña"]
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "catalogue"
+    relationship: "background"
+  - title: "Formal Conjectures PR #10124: mark conjecture 394 as refuted"
+    id: "https://github.com/google-deepmind/formal-conjectures/pull/10124"
+    type: "web post"
+    relationship: "background"
+    note: "Supplies the reference statement against which the Palomar declaration was aligned."
+
+status:
+  scope: >-
+    A refutation for finite simple connected graphs of order greater than two.
+    The twelve-vertex certificate establishes the numerical witness. No
+    minimum-order or infinite-family result is submitted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "AI-assisted Lean port, proof bridges, build diagnostics, and repository packaging."
+    - method: "other"
+      framework: "Lean 4"
+      tool_setup: "Kernel-checked finite reduction and tactics, including decide and omega."
+  notes: >-
+    Yuekun Wang's published counterexample and Lean certificate supply the
+    mathematical construction and original proof. Codex assisted with the
+    port, statement alignment, and preparation for Palomar.
+
+fidelity:
+  divergences: >-
+    The advertised conclusion uses SimpleGraph and the same four quantities
+    as Formal Conjectures PR #10124. The underlying archived certificate
+    computes these quantities on a Boolean adjacency matrix, then the Lean
+    bridge applies its facts to the witness as a SimpleGraph.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The original witness and certificate were independently checked by
+    boraberk in Formal Conjectures PRs #9281 and #10124. That review predates
+    this port. It does not constitute a Palomar review of this snapshot.
+
+alignment:
+  namespace: "WOWII394"
+  statements:
+    - source: "Written on the Wall II, Conjecture 394 (negated)"
+      lean: "WOWII394.conjecture394_false"
+      module: "Solution"
+      status: "proved"
+      note: "The theorem contradicts the universally quantified upper bound using the published witness."
