@@ -7,7 +7,7 @@ vertices induce no edges, and exactly one vertex has minimum local independence
 number. The conjectured upper bound is therefore 6.
 
 - [Original certificate and research archive](https://doi.org/10.5281/zenodo.24908227)
-- [Reference statement in Formal Conjectures PR #10124](https://github.com/google-deepmind/formal-conjectures/pull/10124)
+- [Reference statement in Formal Conjectures PR #10124](https://github.com/google-deepmind/formal-conjectures/pull/10124) Which has been merged into main
 - Palomar Registry entry https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000039&version=1
 
 ## Statement and proof
