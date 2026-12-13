@@ -1,57 +1,40 @@
 # Lean refutation of WOWII Conjecture 394
 
-Yuekun Wang's connected twelve-vertex graph refutes Conjecture 394 in
-[Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html).
-The graph has 2-domination number 7 and matching number 5. Its degree-two
-vertices induce no edges, and exactly one vertex has minimum local independence
-number. The conjectured upper bound is therefore 6.
+A Lean-Verified Refutation of WOWII Conjecture 394
 
-- [Original certificate and research archive](https://doi.org/10.5281/zenodo.24908227)
-- [Reference statement in Formal Conjectures PR #10124](https://github.com/google-deepmind/formal-conjectures/pull/10124) Which has been merged 
-- Palomar Registry entry https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000039&version=1
+This repository contains the Lean 4 formalization of Yuekun Wang's 12-vertex counterexample to Conjecture 394 in "Written on the Wall II" (https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html).
 
-## Statement and proof
+Research Records
 
-The submission concerns the refutation by the twelve-vertex witness. In
-Challenge.lean, the theorem WOWII394.conjecture394_false states the negation of
-the universal bound for finite simple connected graphs of order greater than
-two. The four quantities use the definitions in PR #10124. Its intentional
-proof placeholder gives Comparator a statement to check against Solution.lean.
+- "Zenodo" (https://doi.org/10.5281/zenodo.24908227) — Original counterexample, research materials, and computational certificate.
+- "Google DeepMind Formal Conjectures — PR #10124" (https://github.com/google-deepmind/formal-conjectures/pull/10124) — Merged; the conjecture is classified as "research solved" and linked to the formal proof.
+- "Palomar Registry — PALOMAR-2026-12-12-000039 (v1)" (https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000039&version=1) — Formal proof registration.
+- "Wolfram MathWorld — Domination Number" (https://mathworld.wolfram.com/DominationNumber.html) — Citation of the counterexample and research archive.
+- "Delphi" (https://delphi.science/r/palomar/PALOMAR-2026-12-12-000039) — Machine-checked proof record.
+- "Thesis" (https://thsis.org/problems/written-on-the-wall-ii-graph-conjecture394) — Related research listing.
 
-Certificate.lean ports the original finite certificate and retains its edge list.
-Witness.lean transfers connectivity, the 2-domination number, and both local
-counts to Mathlib's SimpleGraph. MatchingBridge.lean maps each matching subgraph
-to the corresponding finite set of canonically oriented edges. The original
-certificate bounds the number of such edges by five. Solution.lean applies these
-facts to the proposed universal inequality and obtains a contradiction.
+Statement and Proof
 
-## Local verification
+Conjecture 394 asserts that every finite simple connected graph with more than two vertices satisfies
 
-The project pins Lean 4.35.0 and the matching Mathlib release. From the project
-root, fetch the Mathlib cache for the imports used here, then run the build and
-Comparator.
+$$
+\gamma_2(G)\leq\mu(G)+|E(G[A_2])|+|M|,
+$$
 
-~~~sh
-lake exe cache get Mathlib.Combinatorics.SimpleGraph.Matching \
-  Mathlib.Algebra.Order.Archimedean.Real.Basic Mathlib.Data.Finset.Prod \
-  Mathlib.Data.Fintype.Powerset Mathlib.Order.RelClasses Mathlib.Tactic.FinCases \
-  Mathlib.Tactic.IntervalCases Mathlib.Tactic.NormNum
-lake build
-lake comparator --config comparator.json
-~~~
+where $\gamma_2(G)$ is the 2-domination number, $\mu(G)$ is the matching number, $A_2$ is the set of degree-two vertices, and $M$ is the set of vertices attaining the minimum local independence number.
 
-Comparator's default sandbox uses Linux and bubblewrap. Palomar verifies the
-exact public GitHub commit specified in the submission.
+The counterexample is a connected triangle-free graph with 12 vertices and 15 edges (graph6: "KL_GGS@@GOs?"). Its parameters are:
 
-## Palomar submission
+Quantity| Value
+2-domination number| 7
+Matching number| 5
+Edges induced by degree-two vertices| 0
+Vertices attaining minimum local independence| 1
 
-Place these files at the root of a public GitHub repository you can write to.
-Use git rev-parse HEAD or GitHub's commit view to copy the full 40-character
-commit SHA. Enter the repository URL and SHA in the
-[Palomar submission form](https://submit.palomar-registry.org/). The project,
-metadata, and Comparator configuration use the default paths. Keep the status
-page link for review and registration. Once the entry is registered, share the
-public Palomar entry URL in PR #10124 for the formal_proof attribute.
+The conjectured inequality becomes $7\leq5+0+1=6$, a contradiction.
 
-See the [Palomar submission guide](https://palomar-registry.org/how-to-submit).
-This repository uses CC BY 4.0, as does the original Zenodo archive.
+The Lean proof formalizes the finite certificate, verifies the relevant properties of the witness graph, and establishes the matching-number upper bound. The refutation is stated as "WOWII394.conjecture394_false" and proved in ""Solution.lean"" (Solution.lean).
+
+License
+
+"CC BY 4.0" (https://creativecommons.org/licenses/by/4.0/), consistent with the original Zenodo archive.
